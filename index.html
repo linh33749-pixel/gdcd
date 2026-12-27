@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập GDCD 6 cuối kì 1</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;--bg:#f4f9f4;--card:#fff;--ink:#1c2d1f;--acc:#2d7a47;--line:#cce3d3;--ok:#d5efd6;--no:#f8d7d3;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121b14;--card:#1b281e;--ink:#e7f3e9;--acc:#67c285;--line:#2d4533;--ok:#1f4426;--no:#53251f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121b14;--card:#1b281e;--ink:#e7f3e9;--acc:#67c285;--line:#2d4533;--ok:#1f4426;--no:#53251f}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.3rem;color:var(--acc);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+button{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+button.ok{background:var(--ok)}button.no{background:var(--no)}button:disabled{cursor:default;color:var(--ink)}
+.main{background:var(--acc);color:var(--card);border:0;text-align:center;font-weight:700}
+small{opacity:.75}
+</style>
+</head>
+<body><main><h1>🌱 Ôn tập GDCD 6 cuối kì 1</h1><div id="app"></div></main>
+<script>
+// [câu hỏi, đáp án đúng, sai, sai, sai]
+const mc=[
+["Suy nghĩ, nói và làm theo đúng sự thật, bảo vệ sự thật được gọi là gì?","Tôn trọng sự thật.","Tôn trọng kỷ luật.","Giữ gìn chữ tín.","Sống có trách nhiệm."],
+["Việc làm nào dưới đây của học sinh thể hiện sự tôn trọng sự thật trong học tập?","Chủ động báo cáo với cô giáo khi phát hiện bài kiểm tra của mình được chấm thừa điểm.","Nhờ bạn làm giúp bài thực hành rồi nhận là sản phẩm do tự tay mình làm.","Giấu kín bài kiểm tra bị điểm kém để bố mẹ không biết và không nhắc nhở.","Chép nguyên văn bài văn mẫu trên mạng để nộp lấy điểm cao với thầy cô."],
+["Biểu hiện nào sau đây không phải là tôn trọng sự thật?","Sửa điểm bài kiểm tra từ điểm kém thành điểm giỏi trước khi đưa bố mẹ ký.","Kể lại đúng diễn biến sự việc mình đã chứng kiến cho thầy cô nghe.","Góp ý chân thành khi thấy bạn mắc khuyết điểm trong học tập.","Dũng cảm lên tiếng bênh vực bạn khi bạn bị người khác vu oan."],
+["Trong học tập và cuộc sống, người biết tôn trọng sự thật luôn có thái độ như thế nào?","Luôn trung thực, ngay thẳng, dám nhìn thẳng vào sự thật và bảo vệ lẽ phải.","Luôn nói thẳng mọi điều mình nghĩ mà không cần quan tâm đến cảm xúc người nghe.","Chỉ nói sự thật khi việc đó mang lại lợi ích trực tiếp cho bản thân mình.","Luôn im lặng trước cái sai để giữ gìn mối quan hệ hòa thuận với mọi người."],
+["Việc tôn trọng sự thật mang lại ý nghĩa nào sau đây đối với mỗi cá nhân?","Giúp tâm hồn thanh thản, nâng cao phẩm giá và tạo dựng niềm tin với mọi người.","Giúp bản thân luôn được người khác nể sợ và không ai dám góp ý.","Giúp dễ dàng đạt được mọi mục tiêu mà không cần phải nỗ lực rèn luyện.","Giúp tránh được hoàn toàn mọi rắc rối và khó khăn trong cuộc sống hằng ngày."],
+["Vì sao khi góp ý về khuyết điểm của bạn, chúng ta cần lựa chọn lời nói chân thành, tế nhị?","Vì tôn trọng sự thật phải gắn liền với sự tôn trọng, yêu thương và giúp bạn tiến bộ.","Vì nói thẳng sự thật bao giờ cũng làm rạn nứt tình cảm bạn bè thân thiết.","Vì nếu nói khéo léo thì bạn sẽ không nhận ra lỗi sai nghiêm trọng của mình.","Vì người mắc khuyết điểm thường không bao giờ muốn nghe sự thật về bản thân."],
+["Hành vi nào dưới đây phân biệt đúng giữa tôn trọng sự thật với sự thiếu tế nhị?","Gặp riêng bạn sau giờ học để nhẹ nhàng chỉ ra lỗi sai giúp bạn sửa chữa.","Chê bai ngoại hình của bạn trước đám đông vì cho rằng đó là sự thật.","Nói to khuyết điểm của bạn trong giờ sinh hoạt để cả lớp cùng chê cười.","Tiết lộ bí mật cá nhân của bạn cho người khác biết khi chưa được đồng ý."],
+["Trong giờ trực nhật, K vô tình làm gãy cán chổi của lớp. Khi lớp trưởng hỏi nguyên nhân, K nên ứng xử như thế nào cho phù hợp?","Thẳng thắn nhận lỗi với lớp trưởng và chủ động tìm cách sửa lại cán chổi.","Im lặng coi như không biết để tránh phải chịu trách nhiệm trước tập thể lớp.","Đổ lỗi cho các bạn trực nhật buổi hôm trước đã làm hỏng sẵn từ trước.","Giấu chiếc chổi bị gãy ra phía sau tủ đựng đồ dùng để không ai nhìn thấy."],
+["Thấy M hay đi học muộn nhưng tổ trưởng lại bỏ qua không ghi vào sổ theo dõi vì chơi thân với M. Nếu là thành viên trong tổ, em sẽ ứng xử như thế nào?","Nhắc nhở tổ trưởng cần ghi chép trung thực để đảm bảo công bằng cho cả tổ.","Im lặng bỏ qua vì đó là chuyện riêng giữa tổ trưởng và bạn M.","Báo ngay với giáo viên chủ nhiệm để kỷ luật cả tổ trưởng và bạn M thật nặng.","Bắt chước M đi học muộn vì biết tổ trưởng sẽ không bao giờ ghi tên mình."],
+["Tự làm lấy, tự giải quyết công việc của mình, tự lo liệu cho bản thân, không trông chờ, dựa dẫm, phụ thuộc vào người khác là biểu hiện của phẩm chất nào?","Tự lập.","Tự tin.","Tự trọng.","Tự giác."],
+["Hành động nào dưới đây trong sinh hoạt hằng ngày thể hiện tính tự lập của học sinh?","Tự giặt quần áo đồng phục, gấp chăn màn gọn gàng và dọn dẹp phòng ngủ cá nhân.","Nhờ bố mẹ chuẩn bị sẵn cặp sách mỗi tối vì sợ mình sẽ xếp thiếu đồ dùng học tập.","Đợi ông bà nhắc nhở nhiều lần mới chịu tắt ti vi để ngồi vào bàn ôn bài buổi tối.","Luôn yêu cầu người thân dọn dẹp đồ đạc giúp sau mỗi lần mình sử dụng xong."],
+["Biểu hiện nào sau đây trái ngược với tính tự lập?","Ỷ lại vào các bạn trong nhóm, không chịu thực hiện phần việc được giao.","Chủ động tìm kiếm tài liệu trên thư viện để hoàn thành bài thuyết trình.","Tự đi xe đạp đến trường khi bố mẹ bận công việc không thể đưa đón.","Tự học cách nấu những món ăn đơn giản để phụ giúp gia đình khi rảnh rỗi."],
+["Người có tính tự lập trong học tập thường biểu hiện qua hành động nào?","Chủ động lập kế hoạch học tập và tự tìm cách giải quyết các bài tập khó.","Luôn chờ đợi thầy cô giải mẫu rồi mới chép lại vào vở bài tập.","Chỉ học những môn mình yêu thích và bỏ qua các môn học khó khác.","Luôn hỏi đáp án của bạn ngay khi vừa gặp một bài toán hơi phức tạp."],
+["Rèn luyện tính tự lập giúp học sinh đạt được điều gì trong cuộc sống?","Tự tin, bản lĩnh, dễ dàng vượt qua khó khăn và thành công trong cuộc sống.","Trở nên tách biệt và không bao giờ cần đến sự giúp đỡ của gia đình.","Luôn được mọi người làm thay tất cả những công việc nặng nhọc, phức tạp.","Có quyền tự quyết định mọi việc mà không cần lắng nghe ý kiến người lớn."],
+["Điểm khác biệt cơ bản giữa tính tự lập và sự cố chấp, bảo thủ là gì?","Người tự lập chủ động giải quyết công việc nhưng vẫn biết lắng nghe góp ý đúng đắn.","Người tự lập luôn tự làm mọi việc một mình, không bao giờ hợp tác với ai.","Người tự lập chỉ làm theo ý thích cá nhân mà không cần tuân theo quy định chung.","Người tự lập luôn từ chối mọi sự hướng dẫn của thầy cô giáo và cha mẹ."],
+["Vì sao học sinh cần phải rèn luyện tính tự lập ngay khi còn ngồi trên ghế nhà trường?","Vì rèn luyện sớm giúp hình thành thói quen tốt, là hành trang vững vàng cho tương lai.","Vì ở lứa tuổi học sinh, cha mẹ không còn trách nhiệm quan tâm, chăm sóc con cái.","Vì tính tự lập chỉ có thể hình thành duy nhất ở lứa tuổi học sinh trung học cơ sở.","Vì học sinh tự lập sẽ không bao giờ gặp phải thất bại hay sai lầm trong cuộc sống."],
+["Buổi chiều tan học, trời bất ngờ đổ mưa to và bố mẹ của P chưa kịp mang áo mưa đến đón. P nên lựa chọn cách xử lý nào sau đây để thể hiện tính tự lập?","Đứng trú mưa ở nơi an toàn, mượn điện thoại bác bảo vệ báo cho bố mẹ yên tâm.","Đứng khóc ở cổng trường và trách móc bố mẹ vì đã đến đón mình muộn.","Chạy vội dưới trời mưa lớn về nhà dù không có áo mưa hay ô che chắn.","Đi theo một người lạ mặt ngoài cổng trường vì người đó hứa sẽ chở về nhà."],
+["Khi gặp một bài tập Tiếng Anh khó chưa hiểu rõ cách làm, cách xử lý nào sau đây thể hiện tính tự lập của học sinh?","Xem lại lý thuyết trong sách giáo khoa, tra từ điển để tự suy nghĩ hướng giải.","Bỏ trống bài tập đó và chờ đến hôm sau lên lớp mượn vở của bạn chép.","Nhắn tin nhờ bạn thân làm giúp toàn bộ bài tập rồi gửi qua mạng cho mình.","Nói dối cô giáo là bị mất vở bài tập để không bị kiểm tra phần bài khó đó."],
+["Tự nhận thức bản thân là khả năng mỗi người hiểu rõ về điều gì của chính mình?","Hiểu rõ về đặc điểm, tính cách, sở thích, thói quen, điểm mạnh, điểm yếu của bản thân.","Hiểu rõ về hoàn cảnh gia đình và điểm mạnh, điểm yếu của bạn bè xung quanh.","Chỉ cần hiểu rõ những thành tích nổi bật và ưu điểm vượt trội của bản thân.","Chỉ cần biết người khác đang đánh giá tốt hay xấu về ngoại hình của mình."],
+["Yếu tố nào dưới đây thuộc về điểm mạnh khi một học sinh tự nhận thức về bản thân?","Có khả năng vẽ tranh đẹp, giao tiếp tự tin và luôn hòa đồng với mọi người.","Hay trì hoãn công việc và thường xuyên nộp bài tập chậm hơn thời hạn.","Dễ nổi nóng khi bị bạn bè góp ý về những thiếu sót trong hoạt động nhóm.","Ngại phát biểu xây dựng bài vì sợ nói sai sẽ bị các bạn trong lớp cười."],
+["Việc tự nhận thức đúng đắn về bản thân có ý nghĩa như thế nào đối với mỗi người?","Giúp bản thân tự tin, biết phát huy điểm mạnh và tìm cách khắc phục điểm yếu.","Giúp bản thân luôn cảm thấy mình giỏi giang và vượt trội hơn tất cả mọi người.","Giúp che giấu được toàn bộ khuyết điểm để không ai có thể nhận ra hạn chế của mình.","Giúp bản thân không cần phải thay đổi hay phấn đấu thêm trong học tập nữa."],
+["Biểu hiện nào sau đây thể hiện sự tự nhận thức đúng đắn (không tự ti, không tự cao)?","Biết mình hát hay nhưng phát âm tiếng Anh chưa chuẩn nên tích cực luyện tập thêm.","Luôn cho rằng mình không có khả năng gì nổi bật nên từ chối tham gia mọi phong trào.","Tự hào quá mức về thành tích học tập của mình và coi thường các bạn học kém hơn.","Luôn phủ nhận mọi lời khen của thầy cô vì nghĩ mình chẳng làm được việc gì tốt."],
+["D có khả năng tính nhẩm nhanh nhưng lại thường xuyên đọc thiếu yêu cầu của đề bài nên hay bị mất điểm đáng tiếc. Nếu biết tự nhận thức bản thân, D nên làm gì?","Phát huy khả năng tính toán nhanh, đồng thời rèn thói quen gạch chân từ khóa của đề bài.","Tự tin vào khả năng tính nhẩm của mình nên không cần kiểm tra lại bài sau khi làm.","Chán nản, cho rằng mình không có năng khiếu học môn Toán nên bỏ bê việc ôn tập.","Đổ lỗi cho đề kiểm tra ra quá dài khiến mình không đủ thời gian đọc kỹ câu hỏi."],
+["Trong cuộc họp bình bầu thi đua cuối kỳ, các bạn góp ý K có ưu điểm là nhiệt tình nhưng đôi khi còn nóng nảy khi làm việc nhóm. K nên có thái độ nào sau đây?","Vui vẻ tiếp thu góp ý của các bạn, nhìn nhận lại bản thân để rèn tính kiềm chế hơn.","Tức giận, cãi lại các bạn vì cho rằng mình làm việc nhiệt tình như vậy là quá tốt rồi.","Buồn bã, xin rút khỏi nhóm vì nghĩ rằng các bạn đang cố tình tìm lỗi để ghét mình.","Phớt lờ lời góp ý của cả nhóm và tiếp tục giữ nguyên cách ứng xử nóng nảy cũ."]
+];
+// [tình huống, [ý, đúng=1/sai=0]...]
+const tf=[
+["Trên đường đi học về, Quân và Nam nhìn thấy một bạn học sinh lớp dưới vô tình làm rơi chiếc đồng hồ đeo tay. Nam nhanh tay nhặt lên và rủ Quân: “Cậu giữ bí mật nhé, chiếc đồng hồ này đẹp lắm, chúng mình mang bán lấy tiền chia nhau mua đồ chơi”. Quân suy nghĩ một lát rồi kiên quyết từ chối và khuyên Nam nên mang chiếc đồng hồ nộp lại cho phòng Bảo vệ nhà trường để tìm trả lại người đánh rơi.",[
+["Việc Quân từ chối giữ lại chiếc đồng hồ nhặt được là biểu hiện của sự tôn trọng sự thật và ngay thẳng.",1],
+["Hành vi rủ bạn giữ bí mật để chiếm đoạt đồ đánh rơi của Nam là không trung thực, đi ngược lại chuẩn mực đạo đức.",1],
+["Nếu Quân đồng ý giữ bí mật giúp Nam thì tình bạn giữa hai người sẽ ngày càng gắn bó và bền chặt hơn.",0],
+["Để bảo vệ sự thật một cách trọn vẹn, nếu Nam vẫn cố tình giữ chiếc đồng hồ, Quân nên thuyết phục lần nữa và báo với thầy cô giáo nếu bạn không nghe.",1]
+]],
+["Năm nay vào lớp 6, trường học cách nhà khoảng 3 km. Tuần đầu tiên, bố mẹ đưa đón Lan đi học bằng xe máy. Từ tuần thứ hai, thấy bố mẹ bận rộn công việc từ sáng sớm, Lan chủ động xin bố mẹ cho mình tự đi xe đạp đến trường. Ban đầu đường đông nên Lan hơi lo lắng, nhưng em đã dậy sớm hơn 15 phút, đi sát lề đường bên phải và tuân thủ đúng luật giao thông nên việc đi học dần trở nên dễ dàng.",[
+["Hành động chủ động xin tự đi xe đạp đến trường của Lan là biểu hiện của tính tự lập.",1],
+["Việc Lan dậy sớm hơn 15 phút và đi đúng luật giao thông cho thấy em biết tự lo liệu và có trách nhiệm với sự an toàn của bản thân.",1],
+["Lan tự đi học khi đường đông là hành động liều lĩnh, thiếu suy nghĩ và không nghe lời cha mẹ.",0],
+["Nếu một hôm xe đạp bị hỏng lốp giữa đường, cách xử lý thể hiện tính tự lập của Lan là dắt xe vào tiệm sửa gần đó hoặc nhờ mọi người hỗ trợ để kịp giờ học thay vì đứng khóc chờ đợi.",1]
+]],
+["Lớp 6A chuẩn bị tham gia hội thi “Kể chuyện theo sách” cấp trường. Minh rất thích đọc sách, có giọng kể truyền cảm nhưng lại rất rụt rè, thường xuyên hồi hộp và quên lời mỗi khi đứng trước đám đông. Khi được cô giáo động viên tham gia, Minh lo lắng nghĩ rằng: “Mình nhút nhát thế này chắc chắn sẽ làm hỏng tiết mục của lớp mất”.",[
+["Điểm mạnh của Minh trong tình huống trên là thích đọc sách và có giọng kể truyền cảm.",1],
+["Việc Minh nhận ra mình hay hồi hộp, quên lời trước đám đông chứng tỏ em đã bước đầu nhận diện được điểm yếu của bản thân.",1],
+["Suy nghĩ “chắc chắn sẽ làm hỏng tiết mục” cho thấy Minh đang tự nhận thức rất chính xác và khách quan về năng lực của mình.",0],
+["Để vượt qua hạn chế và tự tin tham gia hội thi, Minh nên nhận lời tham gia, đồng thời tập luyện kể chuyện trước nhóm bạn thân nhiều lần để làm quen với sân khấu.",1]
+]],
+["Linh là học sinh có khả năng viết chữ đẹp và trình bày khoa học nhưng lại thường lúng túng khi phải tìm kiếm thông tin trên sách báo. Trong buổi thảo luận nhóm môn Lịch sử, Linh xung phong đảm nhận phần chép tổng hợp nội dung ra giấy khổ lớn. Tuy nhiên, do chưa sắp xếp thời gian hợp lý nên đến sáng hôm thuyết trình, Linh mới chép được một nửa. Khi các bạn trong nhóm hỏi thăm, Linh định nói dối là do bị mất điện nên không làm kịp, nhưng em đã kịp suy nghĩ lại, thẳng thắn nhận lỗi vì mình chưa biết cách phân bổ thời gian và tự giác tranh thủ giờ ra chơi hoàn thành nốt bài viết trước tiết học.",[
+["Trong tình huống trên, Linh đã nhận ra điểm mạnh của mình là viết chữ đẹp, trình bày khoa học nhưng còn hạn chế ở kỹ năng tìm thông tin và sắp xếp thời gian.",1],
+["Việc Linh từ bỏ ý định nói dối bị mất điện và thẳng thắn thừa nhận khuyết điểm trước nhóm là biểu hiện của tôn trọng sự thật.",1],
+["Hành động tự giác tranh thủ giờ ra chơi để hoàn thành nốt phần việc còn thiếu cho thấy Linh là người thiếu tinh thần hợp tác và không có tính tự lập.",0],
+["Qua cách ứng xử của Linh, học sinh rút ra bài học cần trung thực nhìn nhận thiếu sót của bản thân, không đổ lỗi cho hoàn cảnh và chủ động tự khắc phục sai lầm.",1]
+]]
+];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const app=document.getElementById('app');let qs,i,score;
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function start(){
+ qs=mix(mc).map(([q,a,...w])=>({q,o:mix([a,...w]),a}));
+ tf.forEach(([p,items],idx)=>{
+  mix(items).forEach(([s,v])=>qs.push({p,q:`Đúng/Sai câu ${idx+1}: ${s}`,o:['Đúng','Sai'],a:v?'Đúng':'Sai'}));
+ });
+ i=score=0;show()}
+function show(){
+ app.innerHTML='';scrollTo(0,0);
+ if(i===qs.length)return end();
+ const x=qs[i];el('small',`Câu ${i+1}/${qs.length} · Đúng ${score}`);
+ const c=el('div','','card');
+ if(x.p)el('p','📖 '+x.p,'',c);
+ el('b',x.q,'',c);
+ x.o.forEach(o=>{const b=el('button',o);b.onclick=()=>{
+  const bs=[...app.querySelectorAll('button')];
+  bs.forEach(k=>{k.disabled=true;if(k.textContent===x.a)k.className='ok'});
+  if(o===x.a)score++;else b.className='no';
+  el('button',i+1<qs.length?'Câu tiếp theo →':'Xem kết quả','main').onclick=()=>{i++;show()}}});
+ el('button','↺ Làm lại từ đầu').onclick=start}
+function end(){
+ el('div',`🎉 Em đúng ${score}/${qs.length} câu (${(score/qs.length*10).toFixed(1)} điểm)`,'card');
+ el('button','↺ Làm lại từ đầu','main').onclick=start;}
+start();
+</script>
+</body>
+</html>
